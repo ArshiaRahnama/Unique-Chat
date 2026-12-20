@@ -1,0 +1,22 @@
+# /etc/systemd/system/unique-chat-realtime.service
+[Unit]
+Description=Unique Chat realtime gateway
+After=network.target
+
+[Service]
+WorkingDirectory=/var/www/unique-chat/realtime
+Environment=RT_SECRET=PUT_YOUR_SECRET_HERE
+Environment=PORT=8787
+Environment=HOST=127.0.0.1
+# Environment=ALLOWED_ORIGIN=https://example.com
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=2
+User=www-data
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

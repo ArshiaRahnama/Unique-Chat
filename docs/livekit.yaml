@@ -1,0 +1,16 @@
+# /etc/livekit/livekit.yaml — پیکربندی سرور تماس گروهی (LiveKit)
+port: 7880                  # فقط روی خود سرور؛ بیرون از nginx با wss://دامنه/lk در دسترس است
+bind_addresses:
+  - "127.0.0.1"
+rtc:
+  tcp_port: 7881            # ← در فایروال باز شود (TCP)؛ وقتی UDP بسته است جایگزین می‌شود
+  udp_port: 7882            # ← در فایروال باز شود (UDP)؛ مسیر اصلی صدا و تصویر
+  use_external_ip: true     # روی VPS واقعی: IP عمومی را خودش پیدا می‌کند
+keys:
+  uniquechat: "CHANGE_ME_SECRET_AT_LEAST_32_CHARS"   # با: livekit-server generate-keys
+room:
+  auto_create: true
+  empty_timeout: 300        # اتاق خالی بعد از ۵ دقیقه پاک می‌شود
+  max_participants: 30
+logging:
+  level: info

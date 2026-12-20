@@ -1,0 +1,9 @@
+config.local.php
+uploads/*
+!uploads/.htaccess
+!uploads/.gitkeep
+node_modules/
+*.log
+*.sqlite
+*.zip
+.DS_Store

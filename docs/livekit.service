@@ -1,0 +1,17 @@
+# /etc/systemd/system/livekit.service
+[Unit]
+Description=LiveKit server (Unique Chat group calls)
+After=network.target
+
+[Service]
+ExecStart=/usr/local/bin/livekit-server --config /etc/livekit/livekit.yaml
+Restart=always
+RestartSec=3
+User=livekit
+LimitNOFILE=500000
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

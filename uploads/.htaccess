@@ -1,0 +1,11 @@
+php_flag engine off
+AddType text/plain .php .php3 .phtml .pht
+# --- رفع خطای 412 Precondition Failed هنگام پخش/سیک ویدیو ---
+# این خطا معمولاً وقتی رخ می‌دهد که مرورگر یک درخواست Range (برای پرش در ویدیو) با
+# هدر If-Range همراه با ETag قدیمی می‌فرستد ولی ETag فایل روی سرور عوض شده (یا هاست/CDN آن را
+# بازسازی کرده) و سرور درخواست را رد می‌کند. غیرفعال کردن ETag این تناقض را از بین می‌برد.
+FileETag None
+<IfModule mod_headers.c>
+  Header unset ETag
+  Header set Accept-Ranges bytes
+</IfModule>

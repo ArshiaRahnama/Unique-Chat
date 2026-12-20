@@ -1,0 +1,33 @@
+# ============================================================
+# محافظت‌های پیشنهادی — این متن را «به انتهای» فایل .htaccess موجود در همین پوشه اضافه کنید
+# (فایل .htaccess را جایگزین نکنید؛ ممکن است تنظیمات نسخه PHP هاست شما در آن باشد.)
+# در File Manager برای دیدن آن، Settings → «Show Hidden Files» را فعال کنید.
+# ============================================================
+
+# ۱) فایل‌های حساس هرگز از بیرون قابل دانلود نباشند (لاگ، بکاپ دیتابیس، تنظیمات محیطی)
+<FilesMatch "\.(log|sql|bak|old|orig|env|ini|sh)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# ۲) cron.php فقط برای کرون است، نه مرورگر
+<Files "cron.php">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</Files>
+
+# ۳) فایل‌های zip که اشتباهاً کنار سورس جا مانده‌اند (فقط در همین پوشه، نه در uploads) دانلود نشوند
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^[^/]+\.zip$ - [F,L]
+</IfModule>
