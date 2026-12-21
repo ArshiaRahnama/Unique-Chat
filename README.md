@@ -1,78 +1,83 @@
 <div align="center">
 
-<img src="assets/logo/logo-256.png" width="128" alt="Unique Chat logo">
+<img src="assets/logo/logo-256.png" width="128" alt="Unique Chat">
 
 # Unique Chat · یونیک چت
 
-**A fast, self-hosted Persian (RTL) web messenger — PHP + MariaDB, no framework.**
-Sign up with Google or Discord, pick your own ID & password, chat.
+### The messenger you host yourself. 💬 Fast, gold, and nobody asks for your phone number.
 
-![version](https://img.shields.io/badge/version-1.0.0-F2BD3A?style=flat-square)
-![php](https://img.shields.io/badge/PHP-8.x-777BB4?style=flat-square)
-![db](https://img.shields.io/badge/MariaDB-10.x-003545?style=flat-square)
-![license](https://img.shields.io/badge/license-AGPL--3.0-blue?style=flat-square)
+A Persian (RTL) web messenger in plain PHP + MariaDB. No framework, no tracking, sign up with Google or Discord and pick your own ID.
 
-[English](#english) · [فارسی](#فارسی)
+![version](https://img.shields.io/badge/version-1.0.0-F2BD3A?style=flat-square&labelColor=0a0a0e)
+![php](https://img.shields.io/badge/PHP-8.x-F2BD3A?style=flat-square&labelColor=0a0a0e)
+![mariadb](https://img.shields.io/badge/MariaDB-10.x-F2BD3A?style=flat-square&labelColor=0a0a0e)
+![license](https://img.shields.io/badge/license-AGPL--3.0-F2BD3A?style=flat-square&labelColor=0a0a0e)
+
+**English** · [فارسی](#فارسی)
+
+<img src="docs/screenshots/chat-desktop-dark.png" width="88%" alt="Unique Chat desktop, dark gold theme">
 
 </div>
 
-<p align="center">
-  <img src="docs/screenshots/chat-desktop-dark.png" width="88%" alt="Unique Chat – desktop, dark gold theme">
-</p>
-
 ## English
 
-### Highlights
-- **Google / Discord only sign-up** (OAuth 2.0 + PKCE + state). No phone numbers. After connecting, the user sets a unique **ID (username) + password**.
-- Log in with **username + password** *or* with the connected account. Link / unlink providers and change the password from Settings.
-- Private chats, groups, channels, replies, reactions, polls, scheduled messages, stickers, voice & video messages, file sharing, saved messages, folders.
-- **End-to-end encryption** option, voice/video calls, group calls (LiveKit), real-time gateway (Node WebSocket).
-- Bots API, shop/payments module, admin panel, installable **PWA** (+ Android TWA files).
-- Gold "Unique" theme (dark/light) plus 6 more accents. Mobile-first, accessible (focus rings, reduced motion, ARIA).
+### What is this?
+Unique Chat is a full messenger you can run on your own server: private chats, groups, channels, voice and video, bots, even a shop. Think "Telegram-ish, but yours", and it installs by uploading files.
 
-### Screenshots
-| Login | ID & password step | Chats (mobile) |
+### Why you might like it
+- 🔐 **Google or Discord sign-up only.** No phone numbers. After connecting, you choose a unique **ID + password**, and later you can log in with either or with the connected account.
+- 💬 Private chats, groups, channels, replies, reactions, polls, scheduled messages, stickers, voice and video messages, files, saved messages and folders.
+- 🕵️ Optional **end-to-end encryption**, voice/video calls, group calls (LiveKit), and a real-time gateway (Node WebSocket).
+- 🤖 Bots API, shop/payments module, admin panel, installable **PWA** plus Android TWA files.
+- 🌗 Gold "Unique" theme in dark and light, plus 6 more accents. Mobile-first, keyboard friendly, reduced-motion aware.
+
+### Take a look
+| Login | Pick your ID | Chats on a phone |
 |---|---|---|
 | <img src="docs/screenshots/login-mobile.png" width="220"> | <img src="docs/screenshots/setup-mobile.png" width="220"> | <img src="docs/screenshots/chats-mobile-dark.png" width="220"> |
 
 <p align="center"><img src="docs/screenshots/chat-desktop-light.png" width="70%" alt="Light mode"></p>
 
-> Screenshots use demo data.
+> Demo data only.
 
 ### Quick start
-1. PHP 8.x with `pdo_mysql`, `curl`, `gd`, `mbstring`; MariaDB/MySQL.
-2. Copy `config.local.example.php` → `config.local.php` and fill in DB credentials (this file is git-ignored). Tables are created/migrated automatically on first load.
-3. Create OAuth apps and set the credentials in `config.local.php` or the admin panel — see [docs/OAUTH-fa.md](docs/OAUTH-fa.md). Redirect URI: `https://YOUR-DOMAIN/oauth.php?action=callback&provider=google|discord`.
-4. Make `uploads/` writable; keep its `.htaccess`.
-5. Optional: real-time gateway ([realtime/](realtime/)), VPS/nginx guide ([docs/VPS-fa.md](docs/VPS-fa.md)), E2EE, group calls, bots, Android — see `docs/`.
+1. PHP 8.x with `pdo_mysql`, `curl`, `gd`, `mbstring`, and MariaDB/MySQL.
+2. Copy `config.local.example.php` to `config.local.php` and add your DB credentials. That file is git-ignored, so your secrets stay yours. Tables are created automatically on first load.
+3. Make Google and/or Discord OAuth apps and drop the credentials into `config.local.php` or the admin panel. Guide: [docs/OAUTH-fa.md](docs/OAUTH-fa.md). Redirect URI: `https://YOUR-DOMAIN/oauth.php?action=callback&provider=google|discord`.
+4. Make `uploads/` writable and keep its `.htaccess`.
+5. Want more? Real-time gateway in [realtime/](realtime/), VPS/nginx guide in [docs/VPS-fa.md](docs/VPS-fa.md), plus E2EE, calls, bots and Android notes in `docs/`.
 
 ### Tests
-`tests/e2e` contains a Playwright + fake OAuth provider suite (SQLite shim). It has **not** been run against real Google/Discord or a production MariaDB — test your own deployment before going live.
+`tests/e2e` has a Playwright suite with a fake OAuth provider. It was **not** run against real Google/Discord or a production MariaDB, so test your own deployment before going live.
+
+### Contributing
+Bugs, ideas, translations, pull requests: all welcome. Open an issue and say hi.
 
 ### License
-AGPL-3.0 — add the `LICENSE` file through GitHub's *Add file → Create new file → LICENSE → Choose a license template*.
+AGPL-3.0. Use it, change it, share it, keep it open.
 
 ---
 
 ## فارسی
 
-**یونیک چت** یک پیام‌رسان وب فارسی (راست‌به‌چپ)، سریع و self-hosted است؛ با PHP و MariaDB و بدون فریم‌ورک.
+### این چیه؟
+یونیک چت یه پیام‌رسان کامل که خودت رو سرور خودت اجراش می‌کنی: چت خصوصی، گروه، کانال، تماس صوتی/تصویری، ربات و حتی فروشگاه. یه چیزی مثل «تلگرام ولی مال خودت»، و نصبش فقط آپلود فایله.
 
-### امکانات
-- **ثبت‌نام فقط با اتصال حساب Google یا Discord** (بدون شماره تلفن). بعد از اتصال موفق، کاربر **آیدی و رمز عبور** خودش را تعیین می‌کند.
-- ورود با **آیدی + رمز** یا با **حساب متصل‌شده**؛ اتصال/قطع حساب‌ها و تغییر رمز از تنظیمات.
-- چت خصوصی، گروه، کانال، پاسخ، واکنش، نظرسنجی، پیام زمان‌بندی‌شده، استیکر، پیام صوتی/تصویری، فایل، پیام‌های ذخیره‌شده، پوشه‌ها.
-- رمزنگاری سرتاسری (اختیاری)، تماس صوتی/تصویری و گروهی، سرور realtime، API ربات، فروشگاه، پنل ادمین، PWA و فایل‌های اندروید.
-- تم طلایی «یونیک» (تیره/روشن) و ۶ رنگ دیگر.
+### چرا دوستش داری
+- 🔐 **ثبت‌نام فقط با گوگل یا دیسکورد.** بدون شماره تلفن. بعد از اتصال، آیدی و رمز خودت رو می‌ذاری و با هر دو راه می‌تونی وارد بشی.
+- 💬 چت خصوصی، گروه، کانال، پاسخ، واکنش، نظرسنجی، پیام زمان‌بندی‌شده، استیکر، پیام صوتی و تصویری، فایل، پیام‌های ذخیره‌شده و پوشه.
+- 🕵️ رمزنگاری سرتاسری (اختیاری)، تماس صوتی/تصویری و گروهی، سرور realtime.
+- 🤖 API ربات، فروشگاه، پنل ادمین، PWA و فایل‌های اندروید.
+- 🌗 تم طلایی «یونیک» تیره و روشن و ۶ رنگ دیگه.
 
 ### نصب سریع
-۱) `config.local.example.php` را به `config.local.php` کپی و اطلاعات دیتابیس را وارد کنید (در git ignore است). جدول‌ها خودکار ساخته می‌شوند.
-۲) اپلیکیشن Google/Discord بسازید: [docs/OAUTH-fa.md](docs/OAUTH-fa.md).
-۳) پوشه‌ی `uploads/` قابل‌نوشتن باشد.
-۴) راهنمای VPS و بقیه‌ی بخش‌ها در پوشه‌ی `docs/`.
+۱) `config.local.example.php` رو کپی کن به `config.local.php` و اطلاعات دیتابیس رو بذار (تو git ignore هست). جدول‌ها خودکار ساخته می‌شن.
+۲) اپ گوگل/دیسکورد بساز: [docs/OAUTH-fa.md](docs/OAUTH-fa.md).
+۳) پوشه‌ی `uploads/` باید قابل‌نوشتن باشه.
+۴) راهنمای VPS و بقیه‌ی بخش‌ها تو پوشه‌ی `docs/` هست.
+
+### مشارکت
+باگ، ایده، ترجمه یا پول‌ریکوئست؟ خوش اومدی. یه Issue باز کن.
 
 ### مجوز
-AGPL-3.0 — فایل `LICENSE` را از قالب‌های GitHub اضافه کنید.
-
----
-<sub>Made by [Arshia Rahnama](https://github.com/ArshiaRahnama) · version 1.0.0</sub>
+AGPL-3.0 — استفاده کن، تغییر بده، به اشتراک بذار و متن‌باز نگهش دار.
